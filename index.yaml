@@ -3,6 +3,16 @@ entries:
   api-gateway:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-11-30T12:36:01.625128975Z"
+    description: A Helm chart to deploy the api-gateway.
+    digest: 2ac9b31edd82a0a2d042fce048e1caf9fb724873fc50bf280de5899ebf209add
+    name: api-gateway
+    type: application
+    urls:
+    - https://github.com/ts4nfdi/api-gateway-deployment/releases/download/api-gateway-0.2.4/api-gateway-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-08-12T20:21:38.363775715Z"
     description: A Helm chart to deploy the api-gateway.
     digest: 9a13cff44285e50dccd6f8ae49970f1ddb882d7defe108301149e8f338bf92aa
@@ -211,4 +221,4 @@ entries:
     urls:
     - https://github.com/ts4nfdi/api-gateway-deployment/releases/download/api-gateway-0.0.1/api-gateway-0.0.1.tgz
     version: 0.0.1
-generated: "2026-08-12T20:21:38.363889107Z"
+generated: "2026-11-30T12:36:01.625333456Z"
