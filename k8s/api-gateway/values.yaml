@@ -21,3 +21,7 @@ postgres:
   logical_backup: false
 
 number_instances_backend: 1
+
+envFrom:
+  secretName: api-gateway-secrets
+  configMapName: api-gateway-config

@@ -24,12 +24,13 @@ spec:
       containers:
         - name: api-gateway
           image: {{ .Values.images.backend }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.envFrom.secretName }}
+            - configMapRef:
+                name: {{ .Values.envFrom.configMapName }}
+          # release specific values (take precedence over envFrom)
           env:
-            - name: ONTOPORTAL_APIKEY
-              valueFrom:
-                secretKeyRef:
-                  name: ontoportal-secret
-                  key: ONTOPORTAL_APIKEY
             - name: SPRING_DATASOURCE_URL
               value: jdbc:postgresql://{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}
             - name: SPRING_DATASOURCE_USERNAME
@@ -47,106 +48,6 @@ spec:
                 secretKeyRef:
                   name: gateway.{{ .Release.Name }}-postgres.credentials.postgresql.acid.zalan.do
                   key: password
-            - name: ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: admin-password
-                  key: ADMIN_PASSWORD
-            - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: jwt-secret
-                  key: JWT_SECRET
-            - name: OIDC_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: oidc-client-secret
-                  key: OIDC_CLIENT_SECRET
-            - name: OIDC_CLIENT_ID
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-client-id
-                  key: OIDC_CLIENT_ID
-            - name: OIDC_AUTHORITY
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-authority
-                  key: OIDC_AUTHORITY
-            - name: OIDC_ISSUER
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-issuer
-                  key: OIDC_ISSUER
-            - name: OIDC_AUTHORIZATION_ENDPOINT
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-authorization-endpoint
-                  key: OIDC_AUTHORIZATION_ENDPOINT
-            - name: OIDC_TOKEN_ENDPOINT
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-token-endpoint
-                  key: OIDC_TOKEN_ENDPOINT
-            - name: OIDC_USERINFO_ENDPOINT
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-userinfo-endpoint
-                  key: OIDC_USERINFO_ENDPOINT
-            - name: OIDC_END_SESSION_ENDPOINT
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-end-session-endpoint
-                  key: OIDC_END_SESSION_ENDPOINT
-            - name: OIDC_JWK_SET_URI
-              valueFrom:
-                configMapKeyRef:
-                  name: oidc-jwk-set-uri
-                  key: OIDC_JWK_SET_URI
-            - name: MATOMO_ENABLED
-              valueFrom:
-                configMapKeyRef:
-                  name: matomo-enabled
-                  key: MATOMO_ENABLED
-            - name: MATOMO_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: matomo-url
-                  key: MATOMO_URL
-            - name: MATOMO_SITE_ID
-              valueFrom:
-                configMapKeyRef:
-                  name: matomo-site-id
-                  key: MATOMO_SITE_ID
-            - name: AGROPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: agroportal-api-key
-                  key: AGROPORTAL_API_KEY
-            - name: EARTHPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: earthportal-api-key
-                  key: EARTHPORTAL_API_KEY
-            - name: BIODIVPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: biodivportal-api-key
-                  key: BIODIVPORTAL_API_KEY
-            - name: ECOPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: ecoportal-api-key
-                  key: ECOPORTAL_API_KEY
-            - name: LOVPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: lovportal-api-key
-                  key: LOVPORTAL_API_KEY
-            - name: BIOPORTAL_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: bioportal-api-key
-                  key: BIOPORTAL_API_KEY
             - name: JAVA_TOOL_OPTIONS
               value: "-XX:InitialRAMPercentage=25 -XX:MaxRAMPercentage=70"
           ports:
